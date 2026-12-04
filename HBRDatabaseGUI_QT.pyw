@@ -424,7 +424,7 @@ if __name__ == "__main__":
         # 磁盘清理与更新检查都可能扫大量文件，延后到首屏绘制完成再执行
         QTimer.singleShot(1000, delete_old_file_and_subdirs)
         # 更新检查会扫描/哈希大量文件（首次约 1s+），再晚一点执行
-        # QTimer.singleShot(2500, check_for_updates)
+        QTimer.singleShot(2500, check_for_updates)
         
         exit_code = app.exec_()
         
